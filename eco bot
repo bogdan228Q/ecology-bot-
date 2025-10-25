@@ -1,0 +1,29 @@
+import telebot
+
+
+bot = telebot.TeleBot("8282256817:AAGR-RWpLTjrf_r6PpHYB07mGuq1TZO59VU")
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(
+        message,
+        "Привет! Я твой Telegram-бот.\n"
+        "Напиши одну из команд:\n"
+        "/ekology_moscow — Экология Москвы\n"
+        "/ekology_krasnodar — Экология Краснодара\n"
+        "/ekology_kemerovo — Экология Кемерова"
+    )
+
+@bot.message_handler(commands=['ekology_krasnodar'])
+def send_ekology_kr(message):
+    bot.reply_to(message, "Загрязнение воздуха Превышение ПДК вредных веществ в Краснодаре является серьезной проблемой. По последним данным, содержание вредных веществ в воздухе превышает допустимые нормы в 1,3-4,2 раза.")
+
+@bot.message_handler(commands=['ekology_moscow'])
+def send_ekology_msc(message):
+    bot.reply_to(message, "Автомобильный транспорт является главным источником загрязнения воздуха в столице. Постоянно растущее количество машин и транспортных развязок приводит к серьезным экологическим последствиям.")
+
+@bot.message_handler(commands=['ekology_kemerovo'])
+def send_ekology_km(message):
+    bot.reply_to(message, "Промышленные предприятия являются главным фактором негативного влияния на экологию города")
+
+bot.polling()
